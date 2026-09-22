@@ -28,16 +28,16 @@
 </div>
 <div class="row">
     <div class="col-md-12">
-        <div class="panel panel-primary">
-            <div class="panel-heading">
-                <h3 class="panel-title">
+        <div class="card border-primary mb-3">
+            <div class="card-header text-bg-primary">
+                <h3 class="card-title">
                     <span class="glyphicon glyphicon-bookmark"></span>
                     Navigation
                 </h3>
             </div>
-            <div class="panel-body">
+            <div class="card-body">
                 <div class="row">
-                    <div class="col-xs-12 col-md-12">
+                    <div class="col-12 col-md-12">
                         <a href="index.php?uc=gererFrais&action=saisirFrais"
                            class="btn btn-success btn-lg" role="button">
                             <span class="glyphicon glyphicon-pencil"></span>
