@@ -19,9 +19,10 @@
 ?>
 <hr>
 <div class="row">
-    <div class="panel panel-info">
-        <div class="panel-heading">Descriptif des éléments hors forfait</div>
-        <table class="table table-bordered table-responsive">
+    <div class="card border-info mb-3">
+        <div class="card-header text-bg-info">Descriptif des éléments hors forfait</div>
+        <div class="table-responsive">
+        <table class="table table-bordered">
             <thead>
                 <tr>
                     <th class="date">Date</th>
@@ -53,6 +54,7 @@
             ?>
             </tbody>  
         </table>
+        </div>
     </div>
 </div>
 <div class="row">
@@ -60,19 +62,19 @@
     <div class="col-md-4">
         <form action="index.php?uc=gererFrais&action=validerCreationFrais" 
               method="post" role="form">
-            <div class="form-group">
+            <div class="mb-3">
                 <label for="txtDateHF">Date (jj/mm/aaaa): </label>
                 <input type="date" id="txtDateHF" name="dateFrais" 
                        class="form-control" id="text">
             </div>
-            <div class="form-group">
+            <div class="mb-3">
                 <label for="txtLibelleHF">Libellé</label>             
                 <input type="text" id="txtLibelleHF" name="libelle" class="form-control" id="text">
             </div> 
-            <div class="form-group">
+            <div class="mb-3">
                 <label for="txtMontantHF">Montant : </label>
                 <div class="input-group">
-                    <span class="input-group-addon">€</span>
+                    <span class="input-group-text">€</span>
                     <input type="text" id="txtMontantHF" name="montant" class="form-control" value="">
                 </div>
             </div>
