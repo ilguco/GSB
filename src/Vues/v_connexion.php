@@ -18,27 +18,27 @@
 
 ?>
 <div class="row">
-    <div class="col-md-6 offset-md-3">
-        <div class="card mb-3">
-            <div class="card-header">
-                <h3 class="card-title">Identification utilisateur</h3>
+    <div class="col-md-6 col-md-offset-3">
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <h3 class="panel-title">Identification utilisateur</h3>
             </div>
-            <div class="card-body">
+            <div class="panel-body">
                 <form role="form" method="post" 
                       action="index.php?uc=connexion&action=valideConnexion">
                     <fieldset>
-                        <div class="mb-3">
+                        <div class="form-group">
                             <div class="input-group">
-                                <span class="input-group-text">
+                                <span class="input-group-addon">
                                     <i class="glyphicon glyphicon-user"></i>
                                 </span>
                                 <input class="form-control" placeholder="Login"
                                        name="login" type="text" maxlength="45">
                             </div>
                         </div>
-                        <div class="mb-3">
+                        <div class="form-group">
                             <div class="input-group">
-                                <span class="input-group-text">
+                                <span class="input-group-addon">
                                     <i class="glyphicon glyphicon-lock"></i>
                                 </span>
                                 <input class="form-control"
@@ -46,7 +46,7 @@
                                        type="password" maxlength="45">
                             </div>
                         </div>
-                        <input class="btn btn-lg btn-success w-100"
+                        <input class="btn btn-lg btn-success btn-block"
                                type="submit" value="Se connecter">
                     </fieldset>
                 </form>

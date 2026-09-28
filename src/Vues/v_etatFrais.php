@@ -18,19 +18,18 @@
 
 ?>
 <hr>
-<div class="card border-primary mb-3">
-    <div class="card-header text-bg-primary">Fiche de frais du mois
+<div class="panel panel-primary">
+    <div class="panel-heading">Fiche de frais du mois 
         <?php echo $numMois . '-' . $numAnnee ?> : </div>
-    <div class="card-body">
+    <div class="panel-body">
         <strong><u>Etat :</u></strong> <?php echo $libEtat ?>
         depuis le <?php echo $dateModif ?> <br> 
         <strong><u>Montant validé :</u></strong> <?php echo $montantValide ?>
     </div>
 </div>
-<div class="card border-info mb-3">
-    <div class="card-header text-bg-info">Eléments forfaitisés</div>
-    <div class="table-responsive">
-    <table class="table table-bordered">
+<div class="panel panel-info">
+    <div class="panel-heading">Eléments forfaitisés</div>
+    <table class="table table-bordered table-responsive">
         <tr>
             <?php
             foreach ($lesFraisForfait as $unFraisForfait) {
@@ -50,13 +49,11 @@
             ?>
         </tr>
     </table>
-    </div>
 </div>
-<div class="card border-info mb-3">
-    <div class="card-header text-bg-info">Descriptif des éléments hors forfait -
+<div class="panel panel-info">
+    <div class="panel-heading">Descriptif des éléments hors forfait - 
         <?php echo $nbJustificatifs ?> justificatifs reçus</div>
-    <div class="table-responsive">
-    <table class="table table-bordered">
+    <table class="table table-bordered table-responsive">
         <tr>
             <th class="date">Date</th>
             <th class="libelle">Libellé</th>
@@ -76,5 +73,4 @@
         }
         ?>
     </table>
-    </div>
 </div>

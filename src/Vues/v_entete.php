@@ -26,7 +26,7 @@
         <meta name="description" content="">
         <meta name="author" content="">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link href="./styles/bootstrap/bootstrap5.min.css" rel="stylesheet">
+        <link href="./styles/bootstrap/bootstrap.css" rel="stylesheet">
         <link href="./styles/style.css" rel="stylesheet">
     </head>
     <body>
@@ -39,33 +39,34 @@
                 <div class="row vertical-align">
                     <div class="col-md-4">
                         <h1>
-                            <img src="./images/logo.jpg" class="img-fluid"
+                            <img src="./images/logo.jpg" class="img-responsive" 
                                  alt="Laboratoire Galaxy-Swiss Bourdin" 
                                  title="Laboratoire Galaxy-Swiss Bourdin">
                         </h1>
                     </div>
                     <div class="col-md-8">
-                        <ul class="nav nav-pills float-end" role="tablist">
-                            <li class="nav-item">
-                                <a class="nav-link<?php if (!$uc || $uc == 'accueil') { ?> active<?php } ?>" href="index.php">
+                        <ul class="nav nav-pills pull-right" role="tablist">
+                            <li <?php if (!$uc || $uc == 'accueil') { ?>class="active" <?php } ?>>
+                                <a href="index.php">
                                     <span class="glyphicon glyphicon-home"></span>
                                     Accueil
                                 </a>
                             </li>
-                            <li class="nav-item">
-                                <a class="nav-link<?php if ($uc == 'gererFrais') { ?> active<?php } ?>" href="index.php?uc=gererFrais&action=saisirFrais">
+                            <li <?php if ($uc == 'gererFrais') { ?>class="active"<?php } ?>>
+                                <a href="index.php?uc=gererFrais&action=saisirFrais">
                                     <span class="glyphicon glyphicon-pencil"></span>
                                     Renseigner la fiche de frais
                                 </a>
                             </li>
-                            <li class="nav-item">
-                                <a class="nav-link<?php if ($uc == 'etatFrais') { ?> active<?php } ?>" href="index.php?uc=etatFrais&action=selectionnerMois">
+                            <li <?php if ($uc == 'etatFrais') { ?>class="active"<?php } ?>>
+                                <a href="index.php?uc=etatFrais&action=selectionnerMois">
                                     <span class="glyphicon glyphicon-list-alt"></span>
                                     Afficher mes fiches de frais
                                 </a>
                             </li>
-                            <li class="nav-item">
-                                <a class="nav-link<?php if ($uc == 'deconnexion') { ?> active<?php } ?>" href="index.php?uc=deconnexion&action=demandeDeconnexion">
+                            <li 
+                            <?php if ($uc == 'deconnexion') { ?>class="active"<?php } ?>>
+                                <a href="index.php?uc=deconnexion&action=demandeDeconnexion">
                                     <span class="glyphicon glyphicon-log-out"></span>
                                     Déconnexion
                                 </a>
@@ -79,7 +80,7 @@
                 ?>   
                 <h1>
                     <img src="./images/logo.jpg"
-                         class="img-fluid d-block mx-auto"
+                         class="img-responsive center-block"
                          alt="Laboratoire Galaxy-Swiss Bourdin"
                          title="Laboratoire Galaxy-Swiss Bourdin">
                 </h1>
