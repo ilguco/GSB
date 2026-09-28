@@ -32,30 +32,3 @@ footer .container p {
 code {
   font-size: 80%;
 }
-
-/* Compatibilité avec les Glyphicons locaux pendant la migration vers Bootstrap 5. */
-@font-face {
-  font-family: "Glyphicons Halflings";
-  src: url("fonts/glyphicons-halflings-regular.woff") format("woff"),
-       url("fonts/glyphicons-halflings-regular.ttf") format("truetype");
-  font-style: normal;
-  font-weight: normal;
-}
-.glyphicon {
-  position: relative;
-  top: 1px;
-  display: inline-block;
-  font-family: "Glyphicons Halflings";
-  font-style: normal;
-  font-weight: normal;
-  line-height: 1;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-.glyphicon-pencil::before { content: "\270f"; }
-.glyphicon-user::before { content: "\e008"; }
-.glyphicon-home::before { content: "\e021"; }
-.glyphicon-list-alt::before { content: "\e032"; }
-.glyphicon-lock::before { content: "\e033"; }
-.glyphicon-bookmark::before { content: "\e044"; }
-.glyphicon-log-out::before { content: "\e163"; }
