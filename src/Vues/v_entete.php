@@ -1,7 +1,19 @@
 <?php
 
 /**
- * Vue d’en-tête et barre latérale de navigation.
+ * Vue Entête
+ *
+ * PHP Version 8
+ *
+ * @category  PPE
+ * @package   GSB
+ * @author    Réseau CERTA <contact@reseaucerta.org>
+ * @author    José GIL <jgil@ac-nice.fr>
+ * @copyright 2026 Réseau CERTA
+ * @license   Réseau CERTA
+ * @version   GIT: <0>
+ * @link      http://www.reseaucerta.org Contexte « Laboratoire GSB »
+ * @link      https://getbootstrap.com/docs/5.3/ Documentation Bootstrap v5.3
  */
 
 ?>
@@ -10,8 +22,7 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Intranet du Laboratoire Galaxy-Swiss Bourdin</title>
-        <link href="./styles/bootstrap/bootstrap5.css" rel="stylesheet">
+        <link href="./styles/bootstrap/bootstrap.css" rel="stylesheet">
         <link href="./styles/style.css" rel="stylesheet">
     </head>
     <body<?php if ($estConnecte) { ?> class="app-body"<?php } ?>>
