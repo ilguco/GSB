@@ -1,87 +1,87 @@
 <?php
 
 /**
- * Vue Entête
- *
- * PHP Version 8
- *
- * @category  PPE
- * @package   GSB
- * @author    Réseau CERTA <contact@reseaucerta.org>
- * @author    José GIL <jgil@ac-nice.fr>
- * @copyright 2026 Réseau CERTA
- * @license   Réseau CERTA
- * @version   GIT: <0>
- * @link      http://www.reseaucerta.org Contexte « Laboratoire GSB »
- * @link      https://getbootstrap.com/docs/3.3/ Documentation Bootstrap v3
+ * Vue d’en-tête et barre latérale de navigation.
  */
 
 ?>
 <!DOCTYPE html>
-<html>
+<html lang="fr">
     <head>
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <meta charset="UTF-8">
-        <title>Intranet du Laboratoire Galaxy-Swiss Bourdin</title> 
-        <meta name="description" content="">
-        <meta name="author" content="">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link href="./styles/bootstrap/bootstrap5.min.css" rel="stylesheet">
+        <title>Intranet du Laboratoire Galaxy-Swiss Bourdin</title>
+        <link href="./styles/bootstrap/bootstrap5.css" rel="stylesheet">
         <link href="./styles/style.css" rel="stylesheet">
     </head>
-    <body>
-        <div class="container">
-            <?php
-            $uc = filter_input(INPUT_GET, 'uc', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
-            if ($estConnecte) {
-                ?>
-            <div class="header">
-                <div class="row vertical-align">
-                    <div class="col-md-4">
-                        <h1>
-                            <img src="./images/logo.jpg" class="img-fluid"
-                                 alt="Laboratoire Galaxy-Swiss Bourdin" 
-                                 title="Laboratoire Galaxy-Swiss Bourdin">
-                        </h1>
-                    </div>
-                    <div class="col-md-8">
-                        <ul class="nav nav-pills float-end" role="tablist">
-                            <li class="nav-item">
-                                <a class="nav-link<?php if (!$uc || $uc == 'accueil') { ?> active<?php } ?>" href="index.php">
-                                    <span class="glyphicon glyphicon-home"></span>
-                                    Accueil
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link<?php if ($uc == 'gererFrais') { ?> active<?php } ?>" href="index.php?uc=gererFrais&action=saisirFrais">
-                                    <span class="glyphicon glyphicon-pencil"></span>
-                                    Renseigner la fiche de frais
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link<?php if ($uc == 'etatFrais') { ?> active<?php } ?>" href="index.php?uc=etatFrais&action=selectionnerMois">
-                                    <span class="glyphicon glyphicon-list-alt"></span>
-                                    Afficher mes fiches de frais
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link<?php if ($uc == 'deconnexion') { ?> active<?php } ?>" href="index.php?uc=deconnexion&action=demandeDeconnexion">
-                                    <span class="glyphicon glyphicon-log-out"></span>
-                                    Déconnexion
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <?php
-            } else {
-                ?>   
+    <body<?php if ($estConnecte) { ?> class="app-body"<?php } ?>>
+        <?php
+        $uc = filter_input(INPUT_GET, 'uc', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+
+        if ($estConnecte) {
+            $navigation = [
+                [
+                    'uc' => 'accueil',
+                    'href' => 'index.php',
+                    'icon' => 'glyphicon-home',
+                    'label' => 'Accueil',
+                ],
+                [
+                    'uc' => 'gererFrais',
+                    'href' => 'index.php?uc=gererFrais&action=saisirFrais',
+                    'icon' => 'glyphicon-pencil',
+                    'label' => 'Renseigner la fiche de frais',
+                ],
+                [
+                    'uc' => 'etatFrais',
+                    'href' => 'index.php?uc=etatFrais&action=selectionnerMois',
+                    'icon' => 'glyphicon-list-alt',
+                    'label' => 'Afficher mes fiches de frais',
+                ],
+                [
+                    'uc' => 'deconnexion',
+                    'href' => 'index.php?uc=deconnexion&action=demandeDeconnexion',
+                    'icon' => 'glyphicon-log-out',
+                    'label' => 'Déconnexion',
+                ],
+            ];
+            ?>
+        <div class="app-layout">
+            <aside class="app-sidebar d-flex flex-column flex-shrink-0 p-3 bg-body-tertiary"
+                   aria-label="Navigation principale">
+                <a href="index.php"
+                   class="d-flex align-items-center mb-3 text-decoration-none link-body-emphasis">
+                    <img src="./images/logo.jpg" class="app-sidebar-logo me-2"
+                         alt="" width="48" height="48">
+                    <span class="fs-5 fw-semibold">Galaxy-Swiss Bourdin</span>
+                </a>
+                <hr>
+                <nav aria-label="Menu principal">
+                    <ul class="nav nav-pills flex-column mb-0">
+                        <?php foreach ($navigation as $item) {
+                            $actif = $uc === $item['uc'] || ($item['uc'] === 'accueil' && empty($uc));
+                            ?>
+                        <li class="nav-item">
+                            <a href="<?= htmlspecialchars($item['href'], ENT_QUOTES, 'UTF-8') ?>"
+                               class="nav-link<?= $actif ? ' active' : ' link-body-emphasis' ?>"
+                               <?= $actif ? 'aria-current="page"' : '' ?>>
+                                <span class="glyphicon <?= htmlspecialchars($item['icon'], ENT_QUOTES, 'UTF-8') ?> me-2"
+                                      aria-hidden="true"></span>
+                                <?= htmlspecialchars($item['label'], ENT_QUOTES, 'UTF-8') ?>
+                            </a>
+                        </li>
+                        <?php } ?>
+                    </ul>
+                </nav>
+            </aside>
+            <div class="app-content">
+                <main class="app-main container-fluid p-3 p-lg-4">
+        <?php } else { ?>
+            <div class="container">
                 <h1>
                     <img src="./images/logo.jpg"
                          class="img-fluid d-block mx-auto"
                          alt="Laboratoire Galaxy-Swiss Bourdin"
                          title="Laboratoire Galaxy-Swiss Bourdin">
                 </h1>
-                <?php
-            }
+        <?php } ?>
