@@ -87,6 +87,7 @@
             </aside>
             <div class="app-content">
                 <main class="app-main container-fluid p-3 p-lg-4">
+            </div>
         <?php } else { ?>
             <div class="container">
                 <h1>
@@ -96,3 +97,7 @@
                          title="Laboratoire Galaxy-Swiss Bourdin">
                 </h1>
         <?php } ?>
+            </div>
+        </div>
+    </body>
+            

@@ -32,16 +32,20 @@ $uc = filter_input(INPUT_GET, 'uc', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
 
 if ($uc && !$estConnecte) {
     $uc = 'connexion';
+
 } elseif (empty($uc)) {
-    $uc = 'accueil';
+    $uc = 'accueilVisiteur';
 }
 
 switch ($uc) {
     case 'connexion':
         include PATH_CTRLS . 'c_connexion.php';
         break;
-    case 'accueil':
+    case 'accueilVisiteur':
         include PATH_CTRLS . 'c_accueil.php';
+        break;
+    case 'accueilComptable':
+        include PATH_CTRLS . 'c_accueilComptable.php';
         break;
     case 'gererFrais':
         include PATH_CTRLS . 'c_gererFrais.php';
