@@ -39,12 +39,11 @@ switch ($action) {
             $nom = $user['nom'];
             $prenom = $user['prenom'];
             Utilitaires::connecter($id, $nom, $prenom, $user['role']);
-            if($user['role']=='visiteur'){
-                header('Location: index.php');
-            } else{
+            if ($user['role'] === 'comptable') {
                 header('Location: index.php?uc=accueilComptable');
+            } else {
+                header('Location: index.php?uc=accueilVisiteur');
             }
-            
         }
         break;
     default:

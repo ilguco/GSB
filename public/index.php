@@ -25,17 +25,32 @@ session_start();
 
 $pdo = PdoGsb::getPdoGsb();
 $estConnecte = Utilitaires::estConnecte();
+$role = $_SESSION['role'] ?? 'visiteur';
 
-require PATH_VIEWS . 'v_entete.php';
+if ($role === 'comptable') {
+    $accueil = 'accueilComptable';
+    $controleurAccueil = 'c_accueilComptable.php';
+    $vueEntete = 'v_enteteComptable.php';
+} else {
+    $accueil = 'accueilVisiteur';
+    $controleurAccueil = 'c_accueil.php';
+    $vueEntete = 'v_entete.php';
+}
 
 $uc = filter_input(INPUT_GET, 'uc', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+$uc = empty($uc) || $uc === 'accueil' ? $accueil : $uc;
+$pagesComptable = ['accueilComptable', 'deconnexion'];
+$accesAutorise = !$estConnecte
+    ? $uc === 'connexion'
+    : ($role === 'comptable'
+        ? in_array($uc, $pagesComptable, true)
+        : $uc !== 'accueilComptable' && $uc !== 'connexion');
 
-if ($uc && !$estConnecte) {
-    $uc = 'connexion';
-
-} elseif (empty($uc)) {
-    $uc = 'accueilVisiteur';
+if (!$accesAutorise) {
+    $uc = $estConnecte ? $accueil : 'connexion';
 }
+
+require PATH_VIEWS . $vueEntete;
 
 switch ($uc) {
     case 'connexion':
@@ -57,8 +72,7 @@ switch ($uc) {
         include PATH_CTRLS . 'c_deconnexion.php';
         break;
     default:
-        Utilitaires::ajouterErreur('Page non trouvée, veuillez vérifier votre lien...');
-        include PATH_VIEWS . 'v_erreurs.php';
+        include PATH_CTRLS . $controleurAccueil;
         break;
 }
 require PATH_VIEWS . 'v_pied.php';

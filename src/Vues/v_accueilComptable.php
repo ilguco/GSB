@@ -16,9 +16,8 @@
  */
 
 ?>
-<div class="alert alert-warning" role="alert"><strong>Rappel : </strong>Vos frais sont à déclarer au plus tard le dernier jour du mois 
-	et vos factures acquittées doivent être arrivées aux services comptables au plus tard le 10 du mois suivant la saisie.
-	Les éléments reçus après le 10 seront reportés sur le mois suivant.
+<div class="alert alert-warning" role="alert">
+    Bienvenue dans votre espace comptable.
 </div>
 <div id="accueil">
     <h2>
@@ -32,20 +31,13 @@
             <div class="card-header text-bg-primary">
                 <h3 class="card-title">
                     <span class="glyphicon glyphicon-bookmark"></span>
-                    Navigation
+                    Espace comptable
                 </h3>
             </div>
             <div class="card-body">
                 <div class="row">
                     <div class="col-12 col-md-12">
-                        <a href="index.php?uc=gererFrais&action=saisirFrais"
-                           class="btn btn-success btn-lg" role="button">
-                            <span class="glyphicon glyphicon-pencil"></span>
-                            <br>Valider les fiches de frais</a>
-                        <a href="index.php?uc=etatFrais&action=selectionnerMois"
-                           class="btn btn-primary btn-lg" role="button">
-                            <span class="glyphicon glyphicon-list-alt"></span>
-                            <br>Suivre le paiement des fiches de frais</a>
+                        Connecté en tant que comptable.
                     </div>
                 </div>
             </div>

@@ -25,29 +25,17 @@
         <link href="./styles/bootstrap/bootstrap.css" rel="stylesheet">
         <link href="./styles/style.css" rel="stylesheet">
     </head>
-    <body<?php if ($estConnecte) { ?> class="app-body"<?php } ?>>
+    <body<?php if ($estConnecte) { ?> class="app-body role-comptable"<?php } ?>>
         <?php
         $uc = filter_input(INPUT_GET, 'uc', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
 
         if ($estConnecte) {
             $navigation = [
                 [
-                    'uc' => 'accueil',
-                    'href' => 'index.php',
+                    'uc' => 'accueilComptable',
+                    'href' => 'index.php?uc=accueilComptable',
                     'icon' => 'glyphicon-home',
                     'label' => 'Accueil',
-                ],
-                [
-                    'uc' => 'gererFrais',
-                    'href' => 'index.php?uc=gererFrais&action=saisirFrais',
-                    'icon' => 'glyphicon-pencil',
-                    'label' => 'Valider les fiches de frais',
-                ],
-                [
-                    'uc' => 'etatFrais',
-                    'href' => 'index.php?uc=etatFrais&action=selectionnerMois',
-                    'icon' => 'glyphicon-list-alt',
-                    'label' => 'Suivre le paiement des fiches de frais',
                 ],
                 [
                     'uc' => 'deconnexion',
@@ -70,7 +58,7 @@
                 <nav aria-label="Menu principal">
                     <ul class="nav nav-pills flex-column mb-0">
                         <?php foreach ($navigation as $item) {
-                            $actif = $uc === $item['uc'] || ($item['uc'] === 'accueil' && empty($uc));
+                            $actif = $uc === $item['uc'] || ($item['uc'] === 'accueilComptable' && empty($uc));
                             ?>
                         <li class="nav-item">
                             <a href="<?= htmlspecialchars($item['href'], ENT_QUOTES, 'UTF-8') ?>"
@@ -87,7 +75,6 @@
             </aside>
             <div class="app-content">
                 <main class="app-main container-fluid p-3 p-lg-4">
-            </div>
         <?php } else { ?>
             <div class="container">
                 <h1>
@@ -97,7 +84,3 @@
                          title="Laboratoire Galaxy-Swiss Bourdin">
                 </h1>
         <?php } ?>
-            </div>
-        </div>
-    </body>
-            

@@ -44,6 +44,17 @@ body.app-body {
   border-top: 1px solid var(--bs-border-color);
   background-color: var(--bs-tertiary-bg);
   color: var(--bs-secondary-color);
+  text-align: center;
+}
+body.comptable .app-sidebar {
+  background-color: #fff !important;
+}
+body.comptable .app-sidebar .nav-link.active {
+  background-color: #e87500;
+}
+body.comptable .app-main {
+  --bs-primary: #e87500;
+  --bs-primary-rgb: 232, 117, 0;
 }
 @media (max-width: 767.98px) {
   .app-layout {

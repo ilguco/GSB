@@ -37,11 +37,12 @@ abstract class Utilitaires
      *
      * @return null
      */
-    public static function connecter($id, $nom, $prenom): void
+    public static function connecter($id, $nom, $prenom, $role): void
     {
         $_SESSION['id'] = $id;
         $_SESSION['nom'] = $nom;
         $_SESSION['prenom'] = $prenom;
+        $_SESSION['role'] = $role;
     }
     /**
      * Détruit la session active

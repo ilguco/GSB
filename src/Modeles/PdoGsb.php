@@ -91,23 +91,24 @@ class PdoGsb
      * @return l'id, le nom et le prénom sous la forme d'un tableau associatif
      */
     
-    public function getUtilisateur($login, $mdp): array
+    public function getUtilisateur($login, $mdp): ?array
     {
         $requetePrepare = $this->connexion->prepare(
             'SELECT visiteur.id AS id, visiteur.nom AS nom, visiteur.prenom AS prenom, "visiteur" AS role '
             . 'FROM visiteur '
             . 'WHERE visiteur.login = :loginVisiteur AND visiteur.mdp = :mdpVisiteur '
-            . 'UNION '
-            . 'SELECT comptable.id AS id, comptable.nom AS nom,comptable.prenom AS prenom, "comptable" AS role '
+            . 'UNION ALL '
+            . 'SELECT comptable.id AS id, comptable.nom AS nom, comptable.prenom AS prenom, "comptable" AS role '
             . 'FROM comptable '
             . 'WHERE comptable.login = :loginComptable AND comptable.mdp = :mdpComptable '
         );
-        $requetePrepare->bindParam(':loginVisiteur', $login, PDO::PARAM_STR);
-        $requetePrepare->bindParam(':mdpVisiteur', $mdp, PDO::PARAM_STR);
-        $requetePrepare->bindParam(':loginComptable', $login, PDO::PARAM_STR);
-        $requetePrepare->bindParam(':mdpComptable', $mdp, PDO::PARAM_STR);
+        $requetePrepare->bindValue(':loginVisiteur', $login, PDO::PARAM_STR);
+        $requetePrepare->bindValue(':mdpVisiteur', $mdp, PDO::PARAM_STR);
+        $requetePrepare->bindValue(':loginComptable', $login, PDO::PARAM_STR);
+        $requetePrepare->bindValue(':mdpComptable', $mdp, PDO::PARAM_STR);
         $requetePrepare->execute();
-        return $requetePrepare->fetch();
+        $utilisateur = $requetePrepare->fetch(PDO::FETCH_ASSOC);
+        return $utilisateur ?: null;
     }
 
     /**
