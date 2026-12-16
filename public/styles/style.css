@@ -46,16 +46,46 @@ body.app-body {
   color: var(--bs-secondary-color);
   text-align: center;
 }
-body.comptable .app-sidebar {
-  background-color: #fff !important;
-}
-body.comptable .app-sidebar .nav-link.active {
-  background-color: #e87500;
-}
-body.comptable .app-main {
+body.role-comptable {
   --bs-primary: #e87500;
   --bs-primary-rgb: 232, 117, 0;
+  --bs-link-color: #e87500;
+  --bs-link-color-rgb: 232, 117, 0;
+  --bs-link-hover-color: #bd5e00;
+  --bs-link-hover-color-rgb: 189, 94, 0;
 }
+body.role-comptable .app-sidebar .nav-link.active {
+  background-color: #e87500;
+}
+body.role-comptable .btn-primary {
+  --bs-btn-bg: #e87500;
+  --bs-btn-border-color: #e87500;
+  --bs-btn-hover-bg: #c96400;
+  --bs-btn-hover-border-color: #bd5e00;
+  --bs-btn-focus-shadow-rgb: 232, 117, 0;
+  --bs-btn-active-bg: #bd5e00;
+  --bs-btn-active-border-color: #b35800;
+  --bs-btn-disabled-bg: #e87500;
+  --bs-btn-disabled-border-color: #e87500;
+  background-color: #e87500 !important;
+  border-color: #e87500 !important;
+}
+body.role-comptable .btn-primary:hover,
+body.role-comptable .btn-primary:focus {
+  background-color: #c96400 !important;
+  border-color: #bd5e00 !important;
+}
+body.role-comptable .text-bg-primary {
+  color: #fff !important;
+  background-color: #e87500 !important;
+}
+body.role-comptable .border-primary {
+  border-color: #e87500 !important;
+}
+body.role-comptable .text-primary {
+  color: #e87500 !important;
+}
+
 @media (max-width: 767.98px) {
   .app-layout {
     flex-direction: column;
@@ -98,7 +128,8 @@ code {
 /* Compatibilité avec les Glyphicons locaux pendant la migration vers Bootstrap 5. */
 @font-face {
   font-family: "Glyphicons Halflings";
-  src: url("fonts/glyphicons-halflings-regular.woff") format("woff"),
+  src: url("fonts/glyphicons-halflings-regular.woff2") format("woff2"),
+       url("fonts/glyphicons-halflings-regular.woff") format("woff"),
        url("fonts/glyphicons-halflings-regular.ttf") format("truetype");
   font-style: normal;
   font-weight: normal;
@@ -121,3 +152,7 @@ code {
 .glyphicon-lock::before { content: "\e033"; }
 .glyphicon-bookmark::before { content: "\e044"; }
 .glyphicon-log-out::before { content: "\e163"; }
+.glyphicon-credit-card::before { content: "\e177"; }
+.glyphicon-euro::before { content: "\20ac"; }
+.glyphicon-list::before { content: "\e056"; }
+.glyphicon-ok::before { content: "\e013"; }

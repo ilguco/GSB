@@ -25,9 +25,9 @@ session_start();
 
 $pdo = PdoGsb::getPdoGsb();
 $estConnecte = Utilitaires::estConnecte();
-$role = $_SESSION['role'] ?? 'visiteur';
+$estConnecteComptable = Utilitaires::estConnecteComptable();
 
-if ($role === 'comptable') {
+if ($estConnecteComptable) {
     $accueil = 'accueilComptable';
     $controleurAccueil = 'c_accueilComptable.php';
     $vueEntete = 'v_enteteComptable.php';
@@ -39,15 +39,16 @@ if ($role === 'comptable') {
 
 $uc = filter_input(INPUT_GET, 'uc', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
 $uc = empty($uc) || $uc === 'accueil' ? $accueil : $uc;
-$pagesComptable = ['accueilComptable', 'deconnexion'];
-$accesAutorise = !$estConnecte
-    ? $uc === 'connexion'
-    : ($role === 'comptable'
-        ? in_array($uc, $pagesComptable, true)
-        : $uc !== 'accueilComptable' && $uc !== 'connexion');
+$pagesComptable = ['accueilComptable', 'validerFrais', 'suivrePaiements', 'deconnexion'];
+$accesAutorise = $estConnecteComptable
+    ? in_array($uc, $pagesComptable, true)
+    : ($estConnecte
+        ? $uc !== 'accueilComptable' && $uc !== 'validerFrais'
+            && $uc !== 'suivrePaiements' && $uc !== 'connexion'
+        : $uc === 'connexion');
 
 if (!$accesAutorise) {
-    $uc = $estConnecte ? $accueil : 'connexion';
+    $uc = $estConnecte || $estConnecteComptable ? $accueil : 'connexion';
 }
 
 require PATH_VIEWS . $vueEntete;
@@ -61,6 +62,12 @@ switch ($uc) {
         break;
     case 'accueilComptable':
         include PATH_CTRLS . 'c_accueilComptable.php';
+        break;
+    case 'validerFrais':
+        include PATH_CTRLS . 'c_validerFrais.php';
+        break;
+    case 'suivrePaiements':
+        include PATH_CTRLS . 'c_suivrePaiements.php';
         break;
     case 'gererFrais':
         include PATH_CTRLS . 'c_gererFrais.php';

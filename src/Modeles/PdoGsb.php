@@ -112,6 +112,58 @@ class PdoGsb
     }
 
     /**
+     * Retourne la liste des visiteurs pour le choix du comptable
+     *
+     * @return array Les visiteurs triés par nom et prénom
+     */
+    public function getLesVisiteurs(): array
+    {
+        $requetePrepare = $this->connexion->prepare(
+            'SELECT id, nom, prenom FROM visiteur ORDER BY nom, prenom'
+        );
+        $requetePrepare->execute();
+        return $requetePrepare->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    /**
+     * Retourne tous les mois qui ont une fiche de frais
+     *
+     * @return array Les mois disponibles au format aaaamm
+     */
+    public function getLesMoisDisponiblesComptable(): array
+    {
+        $requetePrepare = $this->connexion->prepare(
+            'SELECT DISTINCT mois FROM fichefrais ORDER BY mois DESC'
+        );
+        $requetePrepare->execute();
+        return $requetePrepare->fetchAll(PDO::FETCH_COLUMN);
+    }
+
+    /**
+     * Retourne les fiches de frais pour le suivi des paiements du comptable
+     *
+     * @param string $mois Mois choisi au format aaaamm
+     *
+     * @return array Les fiches avec le nom du visiteur et leur état
+     */
+    public function getLesFichesPaiementComptable($mois): array
+    {
+        $requetePrepare = $this->connexion->prepare(
+            'SELECT visiteur.id AS idvisiteur, visiteur.nom, visiteur.prenom, '
+            . 'fichefrais.mois, fichefrais.montantvalide, fichefrais.idetat, '
+            . 'etat.libelle AS libEtat '
+            . 'FROM visiteur '
+            . 'LEFT JOIN fichefrais ON fichefrais.idvisiteur = visiteur.id '
+            . 'AND fichefrais.mois = :mois '
+            . 'LEFT JOIN etat ON etat.id = fichefrais.idetat '
+            . 'ORDER BY visiteur.nom, visiteur.prenom'
+        );
+        $requetePrepare->bindValue(':mois', $mois, PDO::PARAM_STR);
+        $requetePrepare->execute();
+        return $requetePrepare->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    /**
      * Retourne sous forme d'un tableau associatif toutes les lignes de frais
      * hors forfait concernées par les deux arguments.
      * La boucle foreach ne peut être utilisée ici car on procède
@@ -179,6 +231,7 @@ class PdoGsb
         $requetePrepare = $this->connexion->prepare(
             'SELECT fraisforfait.id as idfrais, '
             . 'fraisforfait.libelle as libelle, '
+            . 'fraisforfait.montant as montant, '
             . 'lignefraisforfait.quantite as quantite '
             . 'FROM lignefraisforfait '
             . 'INNER JOIN fraisforfait '
@@ -238,6 +291,48 @@ class PdoGsb
             $requetePrepare->bindParam(':idFrais', $unIdFrais, PDO::PARAM_STR);
             $requetePrepare->execute();
         }
+    }
+
+    /**
+     * Calcule et enregistre le montant validé d'une fiche de frais.
+     * Les frais refusés ne sont pas ajoutés au montant.
+     *
+     * @param string $idVisiteur Identifiant du visiteur
+     * @param string $mois       Mois au format aaaamm
+     */
+    public function majMontantValide($idVisiteur, $mois): void
+    {
+        $requetePrepare = $this->connexion->prepare(
+            'SELECT SUM(lignefraisforfait.quantite * fraisforfait.montant) '
+            . 'FROM lignefraisforfait '
+            . 'INNER JOIN fraisforfait ON fraisforfait.id = lignefraisforfait.idfraisforfait '
+            . 'WHERE lignefraisforfait.idvisiteur = :unIdVisiteur '
+            . 'AND lignefraisforfait.mois = :unMois'
+        );
+        $requetePrepare->bindValue(':unIdVisiteur', $idVisiteur, PDO::PARAM_STR);
+        $requetePrepare->bindValue(':unMois', $mois, PDO::PARAM_STR);
+        $requetePrepare->execute();
+        $montantForfait = (float) $requetePrepare->fetchColumn();
+
+        $requetePrepare = $this->connexion->prepare(
+            'SELECT SUM(montant) FROM lignefraishorsforfait '
+            . "WHERE idvisiteur = :unIdVisiteur AND mois = :unMois "
+            . "AND libelle NOT LIKE 'REFUSE : %'"
+        );
+        $requetePrepare->bindValue(':unIdVisiteur', $idVisiteur, PDO::PARAM_STR);
+        $requetePrepare->bindValue(':unMois', $mois, PDO::PARAM_STR);
+        $requetePrepare->execute();
+        $montantHorsForfait = (float) $requetePrepare->fetchColumn();
+
+        $montantValide = number_format($montantForfait + $montantHorsForfait, 2, '.', '');
+        $requetePrepare = $this->connexion->prepare(
+            'UPDATE fichefrais SET montantvalide = :montantValide '
+            . 'WHERE idvisiteur = :unIdVisiteur AND mois = :unMois'
+        );
+        $requetePrepare->bindValue(':montantValide', $montantValide, PDO::PARAM_STR);
+        $requetePrepare->bindValue(':unIdVisiteur', $idVisiteur, PDO::PARAM_STR);
+        $requetePrepare->bindValue(':unMois', $mois, PDO::PARAM_STR);
+        $requetePrepare->execute();
     }
 
     /**
@@ -402,6 +497,121 @@ class PdoGsb
     }
 
     /**
+     * Marque une ligne hors forfait comme refusée sans la supprimer
+     *
+     * @param int    $idFrais    Identifiant de la ligne hors forfait
+     * @param string $idVisiteur Identifiant du visiteur
+     * @param string $mois       Mois de la fiche au format aaaamm
+     *
+     * @return bool Vrai si la ligne a été marquée comme refusée
+     */
+    public function refuserFraisHorsForfait($idFrais, $idVisiteur, $mois): bool
+    {
+        $requetePrepare = $this->connexion->prepare(
+            "UPDATE lignefraishorsforfait "
+            . "SET libelle = LEFT(CONCAT('REFUSE : ', libelle), 100) "
+            . "WHERE id = :idFrais AND idvisiteur = :idVisiteur AND mois = :mois "
+            . "AND libelle NOT LIKE 'REFUSE : %'"
+        );
+        $requetePrepare->bindValue(':idFrais', $idFrais, PDO::PARAM_INT);
+        $requetePrepare->bindValue(':idVisiteur', $idVisiteur, PDO::PARAM_STR);
+        $requetePrepare->bindValue(':mois', $mois, PDO::PARAM_STR);
+        $requetePrepare->execute();
+        return $requetePrepare->rowCount() > 0;
+    }
+
+    /**
+     * Reporte une ligne hors forfait vers la fiche du mois suivant
+     *
+     * @param int    $idFrais    Identifiant de la ligne hors forfait
+     * @param string $idVisiteur Identifiant du visiteur
+     * @param string $mois       Mois de la fiche au format aaaamm
+     *
+     * @return bool Vrai si la ligne a été reportée
+     */
+    public function reporterFraisHorsForfait($idFrais, $idVisiteur, $mois): bool
+    {
+        $annee = (int) substr($mois, 0, 4);
+        $numMois = (int) substr($mois, 4, 2);
+        $moisSuivant = date('Ym', mktime(0, 0, 0, $numMois + 1, 1, $annee));
+
+        $this->connexion->beginTransaction();
+        try {
+            $requetePrepare = $this->connexion->prepare(
+                'SELECT id FROM lignefraishorsforfait '
+                . 'WHERE id = :idFrais AND idvisiteur = :idVisiteur AND mois = :mois '
+                . "AND libelle NOT LIKE 'REFUSE : %' "
+                . 'FOR UPDATE'
+            );
+            $requetePrepare->bindValue(':idFrais', $idFrais, PDO::PARAM_INT);
+            $requetePrepare->bindValue(':idVisiteur', $idVisiteur, PDO::PARAM_STR);
+            $requetePrepare->bindValue(':mois', $mois, PDO::PARAM_STR);
+            $requetePrepare->execute();
+
+            if (!$requetePrepare->fetch()) {
+                $this->connexion->rollBack();
+                return false;
+            }
+
+            $this->creerFicheFraisComptable($idVisiteur, $moisSuivant);
+            $requetePrepare = $this->connexion->prepare(
+                'UPDATE lignefraishorsforfait SET mois = :moisSuivant '
+                . 'WHERE id = :idFrais AND idvisiteur = :idVisiteur AND mois = :mois'
+            );
+            $requetePrepare->bindValue(':moisSuivant', $moisSuivant, PDO::PARAM_STR);
+            $requetePrepare->bindValue(':idFrais', $idFrais, PDO::PARAM_INT);
+            $requetePrepare->bindValue(':idVisiteur', $idVisiteur, PDO::PARAM_STR);
+            $requetePrepare->bindValue(':mois', $mois, PDO::PARAM_STR);
+            $requetePrepare->execute();
+            $this->connexion->commit();
+            return true;
+        } catch (\Throwable $erreur) {
+            $this->connexion->rollBack();
+            throw $erreur;
+        }
+    }
+
+    /**
+     * Crée une fiche ouverte avec les frais forfaitisés à zéro si nécessaire
+     *
+     * @param string $idVisiteur Identifiant du visiteur
+     * @param string $mois       Mois de la fiche au format aaaamm
+     *
+     * @return void
+     */
+    private function creerFicheFraisComptable($idVisiteur, $mois): void
+    {
+        $requetePrepare = $this->connexion->prepare(
+            'SELECT COUNT(*) FROM fichefrais WHERE idvisiteur = :idVisiteur AND mois = :mois'
+        );
+        $requetePrepare->bindValue(':idVisiteur', $idVisiteur, PDO::PARAM_STR);
+        $requetePrepare->bindValue(':mois', $mois, PDO::PARAM_STR);
+        $requetePrepare->execute();
+        if ($requetePrepare->fetchColumn() > 0) {
+            return;
+        }
+
+        $requetePrepare = $this->connexion->prepare(
+            "INSERT INTO fichefrais (idvisiteur, mois, nbjustificatifs, montantvalide, datemodif, idetat) "
+            . "VALUES (:idVisiteur, :mois, 0, 0, NOW(), 'CR')"
+        );
+        $requetePrepare->bindValue(':idVisiteur', $idVisiteur, PDO::PARAM_STR);
+        $requetePrepare->bindValue(':mois', $mois, PDO::PARAM_STR);
+        $requetePrepare->execute();
+
+        foreach ($this->getLesIdFrais() as $unFrais) {
+            $requetePrepare = $this->connexion->prepare(
+                'INSERT INTO lignefraisforfait (idvisiteur, mois, idfraisforfait, quantite) '
+                . 'VALUES (:idVisiteur, :mois, :idFrais, 0)'
+            );
+            $requetePrepare->bindValue(':idVisiteur', $idVisiteur, PDO::PARAM_STR);
+            $requetePrepare->bindValue(':mois', $mois, PDO::PARAM_STR);
+            $requetePrepare->bindValue(':idFrais', $unFrais['idfrais'], PDO::PARAM_STR);
+            $requetePrepare->execute();
+        }
+    }
+
+    /**
      * Retourne les mois pour lesquel un visiteur a une fiche de frais
      *
      * @param String $idVisiteur ID du visiteur
@@ -442,7 +652,7 @@ class PdoGsb
      * @return un tableau avec des champs de jointure entre une fiche de frais
      *         et la ligne d'état
      */
-    public function getLesInfosFicheFrais($idVisiteur, $mois): array
+    public function getLesInfosFicheFrais($idVisiteur, $mois): ?array
     {
         $requetePrepare = $this->connexion->prepare(
             'SELECT fichefrais.idetat as idEtat, '
@@ -459,7 +669,7 @@ class PdoGsb
         $requetePrepare->bindParam(':unMois', $mois, PDO::PARAM_STR);
         $requetePrepare->execute();
         $laLigne = $requetePrepare->fetch();
-        return $laLigne;
+        return $laLigne ?: null;
     }
 
     /**

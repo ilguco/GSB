@@ -81,7 +81,8 @@ INSERT INTO etat (id, libelle) VALUES
 ('RB', 'Remboursée'),
 ('CL', 'Saisie clôturée'),
 ('CR', 'Fiche créée, saisie en cours'),
-('VA', 'Validée et mise en paiement');
+('VA', 'Validée'),
+('MP', 'Mise en paiement');
 
 -- Récupération des utilisateurs
 INSERT INTO `visiteur` VALUES 
@@ -55687,3 +55688,5 @@ INSERT INTO `lignefraishorsforfait` VALUES
 (22655,'v959e','202608','Achat d\'espace publicitaire','2026-08-14',27.00),
 (22656,'v959e','202608','Traiteur, alimentation, boisson','2026-08-27',340.00),
 (22657,'v959e','202608','Repas avec praticien','2026-08-26',47.00);
+
+UPDATE fichefrais SET idetat = 'MP' WHERE idetat = 'VA';

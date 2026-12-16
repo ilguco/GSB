@@ -23,7 +23,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link href="./styles/bootstrap/bootstrap.css" rel="stylesheet">
-        <link href="./styles/style.css" rel="stylesheet">
+        <link href="./styles/style.css?v=3" rel="stylesheet">
     </head>
     <body<?php if ($estConnecte) { ?> class="app-body"<?php } ?>>
         <?php

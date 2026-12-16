@@ -23,19 +23,31 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link href="./styles/bootstrap/bootstrap.css" rel="stylesheet">
-        <link href="./styles/style.css" rel="stylesheet">
+        <link href="./styles/style.css?v=3" rel="stylesheet">
     </head>
-    <body<?php if ($estConnecte) { ?> class="app-body role-comptable"<?php } ?>>
+    <body class="app-body role-comptable">
         <?php
         $uc = filter_input(INPUT_GET, 'uc', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
 
-        if ($estConnecte) {
+        if ($estConnecteComptable) {
             $navigation = [
                 [
                     'uc' => 'accueilComptable',
                     'href' => 'index.php?uc=accueilComptable',
                     'icon' => 'glyphicon-home',
                     'label' => 'Accueil',
+                ],
+                [
+                    'uc' => 'validerFrais',
+                    'href' => 'index.php?uc=validerFrais',
+                    'icon' => 'glyphicon-ok',
+                    'label' => 'Valider une fiche de frais',
+                ],
+                [
+                    'uc' => 'suivrePaiements',
+                    'href' => 'index.php?uc=suivrePaiements',
+                    'icon' => 'glyphicon-list',
+                    'label' => 'Suivre les paiements',
                 ],
                 [
                     'uc' => 'deconnexion',

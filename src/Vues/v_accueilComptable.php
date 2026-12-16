@@ -16,9 +16,6 @@
  */
 
 ?>
-<div class="alert alert-warning" role="alert">
-    Bienvenue dans votre espace comptable.
-</div>
 <div id="accueil">
     <h2>
         Gestion des frais<small> - Comptable : 
@@ -37,7 +34,14 @@
             <div class="card-body">
                 <div class="row">
                     <div class="col-12 col-md-12">
-                        Connecté en tant que comptable.
+                        <a href="index.php?uc=validerFrais" class="btn btn-primary btn-lg">
+                            <span class="glyphicon glyphicon-ok"></span>
+                            <br>Valider une fiche de frais
+                        </a>
+                        <a href="index.php?uc=suivrePaiements"  class="btn btn-primary btn-lg">
+                            <span class="glyphicon glyphicon-list"></span>
+                            <br>Suivre les paiements
+                        </a>
                     </div>
                 </div>
             </div>

@@ -17,7 +17,7 @@
  */
 
 ?>
-<?php if ($estConnecte) { ?>
+<?php if ($estConnecte || $estConnecteComptable) { ?>
                 </main>
                 <footer class="app-footer">
                     <p class="mb-0">© GSB 2027</p>

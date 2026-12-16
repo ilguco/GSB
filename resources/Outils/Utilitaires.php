@@ -20,13 +20,23 @@ namespace Outils;
 abstract class Utilitaires
 {
     /**
-     * Teste si un quelconque visiteur est connecté
+     * Teste si un visiteur est connecté
      *
      * @return vrai ou faux
      */
     public static function estConnecte(): bool
     {
-        return isset($_SESSION['id']);
+        return isset($_SESSION['id']) && ($_SESSION['role'] ?? 'visiteur') === 'visiteur';
+    }
+
+    /**
+     * Teste si un comptable est connecté
+     *
+     * @return vrai ou faux
+     */
+    public static function estConnecteComptable(): bool
+    {
+        return isset($_SESSION['id']) && ($_SESSION['role'] ?? '') === 'comptable';
     }
     /**
      * Enregistre dans une variable session les infos d'un utilisateur
