@@ -12,6 +12,8 @@
  * @license   Réseau CERTA
  */
 
+use Outils\Utilitaires;
+
 $action = filter_input(INPUT_GET, 'action', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
 $idVisiteur = filter_input(INPUT_POST, 'idVisiteur', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
 $mois = filter_input(INPUT_POST, 'mois', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
@@ -24,7 +26,24 @@ $ficheSelectionnee = null;
 $lesFraisForfait = [];
 $lesFraisHorsForfait = [];
 
-if ($action === 'mettreEnPaiement' || $action === 'confirmerPaiement') {
+if ($action === 'modifierForfait') {
+    $fiche = $idVisiteur && $mois
+        ? $pdo->getLesInfosFicheFrais($idVisiteur, $mois)
+        : null;
+    $lesFrais = filter_input(INPUT_POST, 'lesFrais', FILTER_DEFAULT, FILTER_FORCE_ARRAY);
+
+    if (!$fiche || !in_array($fiche['idEtat'], ['VA', 'MP'], true)) {
+        $erreur = 'Cette fiche ne permet plus de modifier les frais forfaitisés.';
+    } elseif (is_array($lesFrais) && Utilitaires::lesQteFraisValides($lesFrais)) {
+        $pdo->majFraisForfait($idVisiteur, $mois, $lesFrais);
+        $pdo->majMontantValide($idVisiteur, $mois);
+        $message = 'Les frais forfaitisés ont été actualisés.';
+    } else {
+        $erreur = 'Les quantités doivent être des nombres entiers positifs ou nuls.';
+    }
+}
+
+if (in_array($action, ['mettreEnPaiement', 'confirmerPaiement'], true)) {
     $fiche = $idVisiteur && $mois
         ? $pdo->getLesInfosFicheFrais($idVisiteur, $mois)
         : null;
@@ -45,7 +64,7 @@ if ($mois !== null && $mois !== '') {
     $lesFiches = $pdo->getLesFichesPaiementComptable($mois);
 }
 
-if (in_array($action, ['afficherFiche', 'mettreEnPaiement', 'confirmerPaiement'], true)
+if (in_array($action, ['afficherFiche', 'modifierForfait', 'mettreEnPaiement', 'confirmerPaiement'], true)
     && $idVisiteur && $mois) {
     $ficheSelectionnee = $pdo->getLesInfosFicheFrais($idVisiteur, $mois);
 

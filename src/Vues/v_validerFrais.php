@@ -72,38 +72,36 @@ $libellesMois = [
         - <?= htmlspecialchars(($libellesMois[substr($mois, 4, 2)] ?? substr($mois, 4, 2)) . ' ' . substr($mois, 0, 4), ENT_QUOTES, 'UTF-8') ?>
     </div>
     <div class="card-body">
-        <p>État : <?= htmlspecialchars($lesInfosFicheFrais['libEtat'], ENT_QUOTES, 'UTF-8') ?></p>
+        <p>État : <?= htmlspecialchars($lesInfosFicheFrais['libEtat'], ENT_QUOTES, 'UTF-8') ?> depuis le <?= htmlspecialchars($lesInfosFicheFrais['dateModif'], ENT_QUOTES, 'UTF-8') ?></p>
         <?php if ($lesInfosFicheFrais['idEtat'] !== 'CL') { ?>
         <div class="alert alert-warning" role="status">
-            Une fiche en mise en paiement peut encore être modifiée avant son remboursement.
+            Une fiche en mise en paiement peut encore être modifiée avant sa cloture.
         </div>
         <p>Montant validé : <?= htmlspecialchars((string) $lesInfosFicheFrais['montantValide'], ENT_QUOTES, 'UTF-8') ?> &euro;</p>
         <?php } ?>
 
-        <h3>Frais forfaitisés</h3>
-        <form method="post" action="index.php?uc=validerFrais&action=modifierForfait">
-            <input type="hidden" name="idVisiteur" value="<?= htmlspecialchars($idVisiteur, ENT_QUOTES, 'UTF-8') ?>">
-            <input type="hidden" name="mois" value="<?= htmlspecialchars($mois, ENT_QUOTES, 'UTF-8') ?>">
-            <div class="row">
-                <?php foreach ($lesFraisForfait as $unFrais) { ?>
-                <div class="col-md-4 mb-3">
-                    <label class="form-label" for="frais-<?= htmlspecialchars($unFrais['idfrais'], ENT_QUOTES, 'UTF-8') ?>">
-                        <?= htmlspecialchars($unFrais['libelle'], ENT_QUOTES, 'UTF-8') ?>
-                        (<?= htmlspecialchars((string) $unFrais['montant'], ENT_QUOTES, 'UTF-8') ?> &euro; par unité)
-                    </label>
-                    <input class="form-control" type="number" min="0" step="1"
-                           id="frais-<?= htmlspecialchars($unFrais['idfrais'], ENT_QUOTES, 'UTF-8') ?>"
-                           name="lesFrais[<?= htmlspecialchars($unFrais['idfrais'], ENT_QUOTES, 'UTF-8') ?>]"
-                           value="<?= (int) $unFrais['quantite'] ?>" required
-                           <?= in_array($lesInfosFicheFrais['idEtat'], ['CL', 'MP'], true) ? '' : 'disabled' ?>>
-                </div>
-                <?php } ?>
-            </div>
-            <?php if (in_array($lesInfosFicheFrais['idEtat'], ['CL', 'MP'], true)) { ?>
-            <button type="submit" class="btn btn-primary">Enregistrer les frais forfaitisés</button>
-            <?php } ?>
-        </form>
 
+        <div class="card border-info mb-3">
+            <div class="card-header text-bg-info">Éléments forfaitisés</div>
+            <?php if (!$lesFraisForfait) { ?>
+            <div class="card-body">Aucun frais forfaitisé pour cette fiche.</div>
+            <?php } else { ?>
+            <div class="table-responsive">
+                <table class="table table-bordered mb-0">
+                    <thead><tr>
+                        <?php foreach ($lesFraisForfait as $unFrais) { ?>
+                        <th scope="col"><?= htmlspecialchars($unFrais['libelle'], ENT_QUOTES, 'UTF-8') ?></th>
+                        <?php } ?>
+                    </tr></thead>
+                    <tbody><tr>
+                        <?php foreach ($lesFraisForfait as $unFrais) { ?>
+                        <td class="qteForfait"><?= (int) $unFrais['quantite'] ?></td>
+                        <?php } ?>
+                    </tr></tbody>
+                </table>
+            </div>
+            <?php } ?>
+        </div>
         <h3 class="mt-4">Frais hors forfait</h3>
         <?php if (!$lesFraisHorsForfait) { ?>
         <p>Aucun frais hors forfait pour cette fiche.</p>

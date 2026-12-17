@@ -102,7 +102,7 @@ $libellesMois = [
                 <td><?= $uneFiche['montantvalide'] === null ? '-' : htmlspecialchars((string) $uneFiche['montantvalide'], ENT_QUOTES, 'UTF-8') . ' &euro;' ?></td>
                 <td><span class="badge <?= $classeEtat ?>"><?= htmlspecialchars($libelleEtat, ENT_QUOTES, 'UTF-8') ?></span></td>
                 <td>
-                    <?php if ($etat === 'VA' || $etat === 'MP') { ?>
+                    <?php if ($etat === 'VA' || $etat === 'MP' || $etat === 'RB') { ?>
                     <form method="post" action="index.php?uc=suivrePaiements&action=afficherFiche">
                         <input type="hidden" name="idVisiteur" value="<?= htmlspecialchars($uneFiche['idvisiteur'], ENT_QUOTES, 'UTF-8') ?>">
                         <input type="hidden" name="mois" value="<?= htmlspecialchars($mois, ENT_QUOTES, 'UTF-8') ?>">
@@ -129,25 +129,30 @@ $libellesMois = [
         <p>État : <?= htmlspecialchars($ficheSelectionnee['libEtat'], ENT_QUOTES, 'UTF-8') ?></p>
         <p>Montant validé : <?= $ficheSelectionnee['montantValide'] === null ? '-' : htmlspecialchars((string) $ficheSelectionnee['montantValide'], ENT_QUOTES, 'UTF-8') . ' &euro;' ?></p>
 
-        <h3>Frais forfaitisés</h3>
         <?php if (!$lesFraisForfait) { ?>
-        <p>Aucun frais forfaitisé pour cette fiche.</p>
+        <div class="card border-info mb-3">
+            <div class="card-header text-bg-info">Éléments forfaitisés</div>
+            <div class="card-body">Aucun frais forfaitisé pour cette fiche.</div>
+        </div>
         <?php } else { ?>
-        <div class="table-responsive">
-            <table class="table table-bordered">
-                <thead><tr><th>Frais</th><th>Quantité</th></tr></thead>
-                <tbody>
-                <?php foreach ($lesFraisForfait as $unFrais) { ?>
-                    <tr>
-                        <td><?= htmlspecialchars($unFrais['libelle'], ENT_QUOTES, 'UTF-8') ?></td>
-                        <td><?= (int) $unFrais['quantite'] ?></td>
-                    </tr>
-                <?php } ?>
-                </tbody>
-            </table>
+        <div class="card border-info mb-3">
+            <div class="card-header text-bg-info">Éléments forfaitisés</div>
+            <div class="table-responsive">
+                <table class="table table-bordered mb-0">
+                    <thead><tr>
+                        <?php foreach ($lesFraisForfait as $unFrais) { ?>
+                        <th scope="col"><?= htmlspecialchars($unFrais['libelle'], ENT_QUOTES, 'UTF-8') ?></th>
+                        <?php } ?>
+                    </tr></thead>
+                    <tbody><tr>
+                        <?php foreach ($lesFraisForfait as $unFrais) { ?>
+                        <td class="qteForfait"><?= (int) $unFrais['quantite'] ?></td>
+                        <?php } ?>
+                    </tr></tbody>
+                </table>
+            </div>
         </div>
         <?php } ?>
-
         <h3>Frais hors forfait</h3>
         <?php if (!$lesFraisHorsForfait) { ?>
         <p>Aucun frais hors forfait pour cette fiche.</p>
